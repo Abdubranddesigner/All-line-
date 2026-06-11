@@ -1,0 +1,6 @@
+{
+  "name": "All Line Foreign Employment Agency",
+  "description": "Licensed Ethiopian foreign employment agency specializing in connecting Ethiopian workers with verified international employers across Gulf countries, Asia, and more.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
