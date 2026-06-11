@@ -4,10 +4,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { MapPin, Phone, Mail, MessageSquare, CheckCircle } from 'lucide-react';
 import { contactFormSchema, ContactFormData } from '../../lib/validation';
 import { SectionLabel } from '../ui/SectionLabel';
+import { useLanguage } from '../../context/LanguageContext';
 
 export function ContactSection() {
   const [isSuccess, setIsSuccess] = useState(false);
   const [submittedName, setSubmittedName] = useState('');
+  const { t } = useLanguage();
 
   const countries = [
     'Saudi Arabia', 'UAE', 'Qatar', 'Kuwait', 'Bahrain', 
@@ -15,18 +17,30 @@ export function ContactSection() {
     'Lebanon', 'Cyprus', 'Israel', 'Libya', 'Sudan', 'Open to Any Country'
   ];
 
+  const translateCountry = (name: string) => {
+    const key = `countries.${name.toLowerCase().replace(/[^a-z0-9]/g, '_')}`;
+    return t(key, name);
+  };
+
   const categories = [
-    'Domestic Worker', 'Construction', 'Factory / Manufacturing', 
-    'Hospitality', 'Healthcare Support', 'Agriculture', 'Security', 
-    'Technical & Skilled', 'Not Sure Yet'
+    { key: 'c1', default: 'Domestic Worker' },
+    { key: 'c2', default: 'Construction' },
+    { key: 'c3', default: 'Factory / Manufacturing' },
+    { key: 'c4', default: 'Hospitality' },
+    { key: 'c5', default: 'Healthcare Support' },
+    { key: 'c6', default: 'Agriculture' },
+    { key: 'c7', default: 'Security' },
+    { key: 'c8', default: 'Technical & Skilled' },
+    { key: 'c9', default: 'Not Sure Yet' }
   ];
 
   const experiences = [
-    { value: 'No experience', label: 'No experience' },
-    { value: '1–2 years', label: '1–2 years (Beginner)' },
-    { value: '3–5 years', label: '3–5 years (Intermediate)' },
-    { value: '5+ years', label: '5+ years (Expert)' },
+    { value: 'No experience', label: t('contact.expNone', 'No experience') },
+    { value: '1–2 years', label: t('contact.expBeg', '1–2 years (Beginner)') },
+    { value: '3–5 years', label: t('contact.expInt', '3–5 years (Intermediate)') },
+    { value: '5+ years', label: t('contact.expExp', '5+ years (Expert)') },
   ];
+
 
   const {
     register,
@@ -69,12 +83,12 @@ export function ContactSection() {
         
         {/* Title */}
         <div className="text-left mb-12 max-w-2xl">
-          <SectionLabel>Apply or Consult</SectionLabel>
+          <SectionLabel>{t('contact.badge', 'Apply or Consult')}</SectionLabel>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-4 tracking-tight">
-            Ready? Let's Talk.
+            {t('contact.title', "Ready? Let's Talk.")}
           </h2>
           <p className="text-white/70 text-xs sm:text-sm mt-3 leading-relaxed">
-            Fill out the simplified intake questionnaire below. Our legal document advisers will verify your profile and contact you within 24 hours.
+            {t('contact.sub', 'Fill out the simplified intake questionnaire below. Our legal document advisers will verify your profile and contact you within 24 hours.')}
           </p>
         </div>
 
@@ -89,16 +103,16 @@ export function ContactSection() {
                   <CheckCircle size={44} className="stroke-[2.5]" />
                 </div>
                 <h3 className="text-2xl font-bold text-navy tracking-tight">
-                  Submission Successful!
+                  {t('contact.successHeader', 'Submission Successful!')}
                 </h3>
                 <p className="text-mid text-sm sm:text-base mt-4 leading-relaxed max-w-md mx-auto">
-                  Thank you so much, <strong className="text-navy">{submittedName}</strong>. We have received your application. Our Amharic-speaking counselors will review your qualifications and phone you shortly.
+                  {t('contact.successBody1', 'Thank you so much, ')}<strong className="text-navy">{submittedName}</strong>{t('contact.successBody2', '. We have received your application. Our Amharic-speaking counselors will review your qualifications and phone you shortly.')}
                 </p>
                 <button
                   onClick={() => setIsSuccess(false)}
                   className="mt-8 bg-gold hover:bg-gold-light text-white px-6 py-2.5 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors cursor-pointer"
                 >
-                  Submit Another Inquiry
+                  {t('contact.submitAnother', 'Submit Another Inquiry')}
                 </button>
               </div>
             ) : (
@@ -107,12 +121,12 @@ export function ContactSection() {
                   {/* Name field */}
                   <div>
                     <label htmlFor="name" className="block text-navy font-bold text-xs sm:text-sm mb-1.5 uppercase tracking-wide">
-                      Full Name *
+                      {t('contact.fullName', 'Full Name')} *
                     </label>
                     <input
                       id="name"
                       type="text"
-                      placeholder="e.g. Tigist Abebe"
+                      placeholder={t('contact.fullNamePlaceholder', 'e.g. Tigist Abebe')}
                       {...register('name')}
                       className={`w-full px-4 py-3 bg-light rounded-xl font-medium text-navy text-xs sm:text-sm placeholder-navy/40 focus:bg-white focus:ring-2 focus:ring-gold/40 border outline-none duration-150 ${
                         errors.name ? 'border-red-500' : 'border-transparent'
@@ -128,7 +142,7 @@ export function ContactSection() {
                   {/* Phone field */}
                   <div>
                     <label htmlFor="phone" className="block text-navy font-bold text-xs sm:text-sm mb-1.5 uppercase tracking-wide">
-                      Phone Number *
+                      {t('contact.phone', 'Phone Number')} *
                     </label>
                     <input
                       id="phone"
@@ -151,12 +165,12 @@ export function ContactSection() {
                   {/* WhatsApp field */}
                   <div>
                     <label htmlFor="whatsapp" className="block text-navy font-bold text-xs sm:text-sm mb-1.5 uppercase tracking-wide">
-                      WhatsApp Number
+                      {t('contact.whatsapp', 'WhatsApp Number')}
                     </label>
                     <input
                       id="whatsapp"
                       type="tel"
-                      placeholder="If different from phone"
+                      placeholder={t('contact.whatsappPlaceholder', 'If different from phone')}
                       {...register('whatsapp')}
                       className="w-full px-4 py-3 bg-light rounded-xl font-medium text-navy text-xs sm:text-sm placeholder-navy/40 focus:bg-white border border-transparent focus:ring-2 focus:ring-gold/40 outline-none"
                     />
@@ -165,12 +179,12 @@ export function ContactSection() {
                   {/* Email field */}
                   <div>
                     <label htmlFor="email" className="block text-navy font-bold text-xs sm:text-sm mb-1.5 uppercase tracking-wide">
-                      Email Address
+                      {t('contact.email', 'Email Address')}
                     </label>
                     <input
                       id="email"
                       type="email"
-                      placeholder="e.g. applicant@gmail.com"
+                      placeholder={t('contact.emailPlaceholder', 'applicant@gmail.com')}
                       {...register('email')}
                       className={`w-full px-4 py-3 bg-light rounded-xl font-medium text-navy text-xs sm:text-sm placeholder-navy/40 focus:bg-white focus:ring-2 focus:ring-gold/40 border outline-none duration-150 ${
                         errors.email ? 'border-red-500' : 'border-transparent'
@@ -188,7 +202,7 @@ export function ContactSection() {
                   {/* Destination Dropdown */}
                   <div>
                     <label htmlFor="destination" className="block text-navy font-bold text-xs sm:text-sm mb-1.5 uppercase tracking-wide">
-                      Desired Country *
+                      {t('destinations.title', 'Desired Country')} *
                     </label>
                     <select
                       id="destination"
@@ -197,9 +211,9 @@ export function ContactSection() {
                         errors.destination ? 'border-red-500' : 'border-transparent'
                       }`}
                     >
-                      <option value="">-- Choose Country --</option>
+                      <option value="">{t('contact.chooseCountry', '-- Choose Country --')}</option>
                       {countries.map((c) => (
-                        <option key={c} value={c}>{c}</option>
+                        <option key={c} value={c}>{translateCountry(c)}</option>
                       ))}
                     </select>
                     {errors.destination && (
@@ -212,7 +226,7 @@ export function ContactSection() {
                   {/* Category Dropdown */}
                   <div>
                     <label htmlFor="jobCategory" className="block text-navy font-bold text-xs sm:text-sm mb-1.5 uppercase tracking-wide">
-                      Job Category *
+                      {t('contact.category', 'Job Category')} *
                     </label>
                     <select
                       id="jobCategory"
@@ -221,9 +235,9 @@ export function ContactSection() {
                         errors.jobCategory ? 'border-red-500' : 'border-transparent'
                       }`}
                     >
-                      <option value="">-- Select Category --</option>
+                      <option value="">{t('contact.chooseCategory', '-- Select Category --')}</option>
                       {categories.map((c) => (
-                        <option key={c} value={c}>{c}</option>
+                        <option key={c.key} value={c.default}>{t(`categories.${c.key}`, c.default)}</option>
                       ))}
                     </select>
                     {errors.jobCategory && (
@@ -236,7 +250,7 @@ export function ContactSection() {
                   {/* Experience Selector */}
                   <div>
                     <label htmlFor="experience" className="block text-navy font-bold text-xs sm:text-sm mb-1.5 uppercase tracking-wide">
-                      Work Experience *
+                      {t('contact.experience', 'Work Experience')} *
                     </label>
                     <select
                       id="experience"
@@ -245,7 +259,7 @@ export function ContactSection() {
                         errors.experience ? 'border-red-500' : 'border-transparent'
                       }`}
                     >
-                      <option value="">-- Select Experience --</option>
+                      <option value="">{t('contact.chooseExperience', '-- Select Experience --')}</option>
                       {experiences.map((exp) => (
                         <option key={exp.value} value={exp.value}>{exp.label}</option>
                       ))}
@@ -261,12 +275,12 @@ export function ContactSection() {
                 {/* Message */}
                 <div>
                   <label htmlFor="message" className="block text-navy font-bold text-xs sm:text-sm mb-1.5 uppercase tracking-wide">
-                    Message / Additional Info
+                    {t('contact.message', 'Message / Additional Info')}
                   </label>
                   <textarea
                     id="message"
                     rows={4}
-                    placeholder="Describe your skills, previous work, or specific questions..."
+                    placeholder={t('contact.messagePlaceholder', 'Describe your skills, previous work, or specific questions...')}
                     {...register('message')}
                     className="w-full px-4 py-3 bg-light rounded-xl font-medium text-navy text-xs sm:text-sm placeholder-navy/40 border border-transparent focus:bg-white focus:ring-2 focus:ring-gold/40 outline-none"
                   />
@@ -278,7 +292,7 @@ export function ContactSection() {
                   disabled={isSubmitting}
                   className="w-full bg-gold text-white font-bold text-base sm:text-lg uppercase tracking-wider rounded-xl py-4 hover:bg-gold-light active:scale-98 transition-all shadow-md cursor-pointer disabled:opacity-50 mt-2 flex items-center justify-center gap-2"
                 >
-                  {isSubmitting ? 'Processing Application...' : 'Send Application →'}
+                  {isSubmitting ? t('contact.submittingBtn', 'Processing Application...') : t('contact.submitBtn', 'Send Application →')}
                 </button>
               </form>
             )}
@@ -288,7 +302,7 @@ export function ContactSection() {
           <div className="lg:col-span-5 flex flex-col justify-between h-full select-none">
             <div>
               <h3 className="text-white text-xl sm:text-2xl font-bold tracking-tight mb-8">
-                Or Reach Us Directly
+                {t('contact.directHeader', 'Or Reach Us Directly')}
               </h3>
 
               {/* Physical items list */}
@@ -298,9 +312,9 @@ export function ContactSection() {
                     <MapPin size={20} />
                   </div>
                   <div>
-                    <h4 className="text-white font-bold text-sm sm:text-base tracking-tight">Our Office Location</h4>
+                    <h4 className="text-white font-bold text-sm sm:text-base tracking-tight">{t('contact.officeHeader', 'Our Office Location')}</h4>
                     <p className="text-white/70 text-xs sm:text-sm leading-relaxed mt-1">
-                      Kirkos Sub-City, Ward 04, House No. 240, Bole Road, Near Dembel City Centre, Addis Ababa, Ethiopia
+                      {t('contact.officeContent', 'Kirkos Sub-City, Ward 04, House No. 240, Bole Road, Near Dembel City Centre, Addis Ababa, Ethiopia')}
                     </p>
                   </div>
                 </div>
@@ -310,7 +324,7 @@ export function ContactSection() {
                     <Phone size={20} />
                   </div>
                   <div>
-                    <h4 className="text-white font-bold text-sm sm:text-base tracking-tight">Direct Phone Lines</h4>
+                    <h4 className="text-white font-bold text-sm sm:text-base tracking-tight">{t('contact.phoneHeader', 'Direct Phone Lines')}</h4>
                     <p className="text-white/70 text-xs sm:text-sm mt-1">
                       +251 705 446 628
                     </p>
@@ -322,7 +336,7 @@ export function ContactSection() {
                     <Mail size={20} />
                   </div>
                   <div>
-                    <h4 className="text-white font-bold text-sm sm:text-base tracking-tight">Email Correspondence</h4>
+                    <h4 className="text-white font-bold text-sm sm:text-base tracking-tight">{t('contact.emailHeader', 'Email Correspondence')}</h4>
                     <p className="text-white/70 text-xs sm:text-sm break-all mt-1">
                       alllineforeignemploymentagency@gmail.com
                     </p>
@@ -343,8 +357,8 @@ export function ContactSection() {
                       <MessageSquare size={24} />
                     </div>
                     <div>
-                      <h4 className="font-extrabold text-sm sm:text-base tracking-tight">Chat on WhatsApp</h4>
-                      <p className="text-white/80 text-xxs sm:text-xs">Immediate Amharic Support</p>
+                      <h4 className="font-extrabold text-sm sm:text-base tracking-tight">{t('footer.whatsappUs', 'Chat on WhatsApp')}</h4>
+                      <p className="text-white/80 text-xxs sm:text-xs">{t('contact.whatsappSub', 'Immediate Amharic Support')}</p>
                     </div>
                   </div>
                   <span className="text-xl sm:text-2xl font-light pr-1 opacity-80">→</span>
@@ -355,14 +369,14 @@ export function ContactSection() {
             {/* Hours card */}
             <div className="bg-white/5 rounded-xl p-5 mt-10 border border-white/5 text-center sm:text-left self-stretch">
               <span className="text-gold text-xxs font-bold uppercase tracking-widest block mb-1">
-                Consultation Hours
+                {t('contact.hoursHeader', 'Consultation Hours')}
               </span>
               <p className="text-white/80 text-xs sm:text-sm font-semibold">
-                Monday–Saturday, 8:00 AM – 6:00 PM
+                {t('contact.hoursContent', 'Monday–Saturday, 8:00 AM – 6:00 PM')}
               </p>
               <div className="w-full h-px bg-white/5 my-3" />
               <p className="text-white/50 text-xxs leading-relaxed">
-                We respond to all verified WhatsApp inquiries within 2 hours.
+                {t('contact.hoursDesc', 'We respond to all verified WhatsApp inquiries within 2 hours.')}
               </p>
             </div>
 

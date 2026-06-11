@@ -1,5 +1,6 @@
 import React from 'react';
 import { useCountUp } from '../../hooks/useCountUp';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface StatItemProps {
   endValue: number;
@@ -27,11 +28,13 @@ function StatItem({ endValue, suffix, label }: StatItemProps) {
 }
 
 export function StatsCounter() {
+  const { t } = useLanguage();
+
   const stats = [
-    { endValue: 1000, suffix: '+', label: 'Workers Successfully Placed' },
-    { endValue: 15, suffix: '+', label: 'Destination Countries' },
-    { endValue: 8, suffix: '', label: 'Job Categories Available' },
-    { endValue: 100, suffix: '%', label: 'Legal Documentation SLA' },
+    { endValue: 1000, suffix: '+', label: t('stats.placements') },
+    { endValue: 15, suffix: '+', label: t('stats.destinations') },
+    { endValue: 8, suffix: '', label: t('categories.title') },
+    { endValue: 100, suffix: '%', label: t('stats.compliance') },
   ];
 
   return (

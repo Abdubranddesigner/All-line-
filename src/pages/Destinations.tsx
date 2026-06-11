@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { useNavigate } from 'react-router-dom';
 import { Search, Globe, ChevronRight, CheckSquare, Award } from 'lucide-react';
 import { SectionLabel } from '../components/ui/SectionLabel';
+import { useLanguage } from '../context/LanguageContext';
 
 interface DetailedCountry {
   name: string;
@@ -18,6 +19,12 @@ export function Destinations() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedRegion, setSelectedRegion] = useState<'All' | 'Gulf Region' | 'Asia' | 'Europe & Other'>('All');
   const navigate = useNavigate();
+  const { t } = useLanguage();
+
+  const translateCountry = (name: string) => {
+    const key = `countries.${name.toLowerCase().replace(/[^a-z0-9]/g, '_')}`;
+    return t(key, name);
+  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -175,10 +182,10 @@ export function Destinations() {
   return (
     <>
       <Helmet>
-        <title>Destinations & Opportunities | All Line Foreign Employment Agency</title>
+        <title>{t('nav.destinations')} | All Line Foreign Employment Agency</title>
         <meta 
           name="description" 
-          content="Review legal job routes across 15+ countries, including Saudi Arabia, UAE, Qatar, South Korea, Cyprus and Singapore. Compare monthly salaries and documents checklists." 
+          content={t('destinations.sub')} 
         />
       </Helmet>
 
@@ -189,13 +196,13 @@ export function Destinations() {
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-off-white to-transparent opacity-80" />
           <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
             <span className="inline-flex bg-gold/25 text-gold rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold uppercase tracking-wider mb-2">
-              Global Pathways
+              {t('nav.destinations')}
             </span>
             <h1 className="text-4xl sm:text-5xl font-extrabold text-white mt-4 tracking-tight">
-              Destinations & Opportunities
+              {t('destinations.title')}
             </h1>
             <p className="text-white/80 mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-              Compare legally compliant international employment pathways across key global regions.
+              {t('destinations.sub')}
             </p>
           </div>
         </section>
@@ -212,7 +219,7 @@ export function Destinations() {
                 <Search size={18} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-navy/40" />
                 <input
                   type="text"
-                  placeholder="Search countries (e.g. UAE)"
+                  placeholder={t('destinations.searchPlaceholder', 'Search countries (e.g. UAE)')}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="w-full pl-10 pr-4 py-3 bg-light rounded-xl font-medium text-navy text-xs sm:text-sm border border-transparent focus:bg-white focus:border-gold/40 focus:ring-2 focus:ring-gold/30 outline-none transition-all placeholder-navy/40"
@@ -231,7 +238,7 @@ export function Destinations() {
                         : 'bg-light text-navy/70 hover:bg-gold/10 hover:text-gold'
                     }`}
                   >
-                    {r}
+                    {r === 'All' ? t('destinations.all', 'All') : r === 'Gulf Region' ? t('destinations.gulf', 'Gulf Region') : r === 'Asia' ? t('destinations.asia', 'Asia') : t('destinations.other', 'Europe & Other')}
                   </button>
                 ))}
               </div>
@@ -242,15 +249,15 @@ export function Destinations() {
             {filteredDestinations.length === 0 ? (
               <div className="text-center py-20 bg-white rounded-2xl border border-light flex flex-col items-center">
                 <Globe size={48} className="text-navy/20 mb-4 animate-spin-slow" />
-                <h3 className="text-lg font-bold text-navy">No Destinations Match Your Filter</h3>
+                <h3 className="text-lg font-bold text-navy">{t('destinations.noMatch', 'No Destinations Match Your Filter')}</h3>
                 <p className="text-mid text-xs max-w-sm mt-2 font-medium">
-                  Try typing another country name or resetting region boundaries. Or reach out to our team at dembel office.
+                  {t('destinations.noMatchDesc', 'Try typing another country name or resetting region boundaries.')}
                 </p>
                 <button 
                   onClick={() => { setSearchTerm(''); setSelectedRegion('All'); }}
                   className="mt-6 bg-gold text-white px-5 py-2 rounded-lg font-bold text-xs uppercase tracking-wider hover:bg-gold-light cursor-pointer"
                 >
-                  Reset Filtering Parameters
+                  {t('destinations.reset', 'Reset Filtering Parameters')}
                 </button>
               </div>
             ) : (
@@ -267,26 +274,28 @@ export function Destinations() {
                           <span className="text-4xl" role="img" aria-label={dest.name}>{dest.flag}</span>
                           <div>
                             <h3 className="font-extrabold text-navy text-base sm:text-lg tracking-tight select-text">
-                              {dest.name}
+                              {translateCountry(dest.name)}
                             </h3>
-                            <span className="text-[10px] uppercase font-bold text-gold tracking-widest">{dest.region}</span>
+                            <span className="text-[10px] uppercase font-bold text-gold tracking-widest">
+                              {dest.region === 'Gulf Region' ? t('destinations.gulf') : dest.region === 'Asia' ? t('destinations.asia') : t('destinations.other')}
+                            </span>
                           </div>
                         </div>
 
                         {/* Status Stamp */}
                         <span className="bg-gold-pale text-gold font-bold text-[9px] uppercase tracking-wider rounded-full px-2.5 py-1">
-                          {dest.status}
+                          {dest.status === 'Hiring Now' ? t('destinations.hiringNow', 'Hiring Now') : dest.status === 'Available' ? t('destinations.available', 'Available') : dest.status === 'Open Placement' ? t('destinations.openPlacement', 'Open Placement') : t('destinations.limited', dest.status)}
                         </span>
                       </div>
 
                       {/* Salary and Contract Parameters */}
                       <div className="grid grid-cols-2 gap-4 mt-4 bg-off-white rounded-xl p-4 select-none">
                         <div>
-                          <p className="text-[10px] uppercase tracking-wider text-navy/40 font-bold mb-1">Standard Salary</p>
+                          <p className="text-[10px] uppercase tracking-wider text-navy/40 font-bold mb-1">{t('destinations.salaryLabel', 'Standard Salary')}</p>
                           <p className="text-navy font-extrabold text-xs sm:text-sm tracking-tight">{dest.averageSalary}</p>
                         </div>
                         <div>
-                          <p className="text-[10px] uppercase tracking-wider text-navy/40 font-bold mb-1">Visa Duration</p>
+                          <p className="text-[10px] uppercase tracking-wider text-navy/40 font-bold mb-1">{t('destinations.visaLabel', 'Visa Duration')}</p>
                           <p className="text-navy font-bold text-xs sm:text-sm tracking-tight">{dest.contractYears}</p>
                         </div>
                       </div>
@@ -295,7 +304,7 @@ export function Destinations() {
                       <div className="mt-6">
                         <h4 className="text-navy font-bold text-xs sm:text-sm uppercase tracking-wide mb-3 flex items-center gap-2 select-none">
                           <CheckSquare size={16} className="text-gold" />
-                          Mandatory Checklist
+                          {t('destinations.checklist', 'Mandatory Checklist')}
                         </h4>
                         <ul className="space-y-2">
                           {dest.requirements.map((req, index) => (
@@ -312,13 +321,13 @@ export function Destinations() {
                     <div className="mt-8 pt-5 border-t border-light flex items-center justify-between">
                       <span className="text-mid text-xs font-semibold select-none flex items-center gap-1.5 text-navy/70">
                         <Award size={14} className="text-gold" />
-                        Legal Contract Guaranteed
+                        {t('destinations.guar', 'Legal Contract Guaranteed')}
                       </span>
                       <button
                         onClick={() => handleApplyClick(dest.name)}
                         className="bg-gold text-white hover:bg-gold-light text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-lg cursor-pointer flex items-center gap-1 transition-all outline-none"
                       >
-                        Apply Here <ChevronRight size={14} />
+                        {t('nav.apply', 'Apply Here')} <ChevronRight size={14} />
                       </button>
                     </div>
 
@@ -334,16 +343,16 @@ export function Destinations() {
         <section className="bg-navy py-16 text-center select-none" aria-label="Consular processing notice">
           <div className="max-w-3xl mx-auto px-4">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
-              Aviation & Consular Clearances Handled
+              {t('common.processingHeader', 'Aviation & Consular Clearances Handled')}
             </h2>
             <p className="text-white/70 text-xs sm:text-sm mt-3 leading-relaxed max-w-xl mx-auto">
-              Our documentation teams hold direct conduits with the Ministry and embassies in Addis Ababa. We coordinate airport transfers so your transition is clean.
+              {t('common.processingDesc', 'Our documentation teams hold direct conduits with the Ministry and embassies in Addis Ababa. We coordinate airport transfers so your transition is clean.')}
             </p>
             <button
               onClick={() => navigate('/apply')}
               className="mt-8 bg-gold hover:bg-gold-light text-white px-8 py-3.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-widest cursor-pointer outline-none transition-colors transform active:scale-95"
             >
-              Start General Application
+              {t('common.applyBtn', 'Start General Application')}
             </button>
           </div>
         </section>
@@ -351,5 +360,6 @@ export function Destinations() {
       </main>
     </>
   );
+
 }
 export default Destinations;

@@ -12,8 +12,11 @@ import { Testimonials } from '../components/sections/Testimonials';
 import { CTABanner } from '../components/sections/CTABanner';
 import { FAQ } from '../components/sections/FAQ';
 import { ContactSection } from '../components/sections/ContactSection';
+import { useLanguage } from '../context/LanguageContext';
 
 export function Home() {
+  const { t } = useLanguage();
+
   // Scroll to top on load
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -38,15 +41,15 @@ export function Home() {
     <>
       {/* Helmet-managed SEO head parameters */}
       <Helmet>
-        <title>All Line Foreign Employment Agency | Licensed Jobs Abroad for Ethiopians</title>
+        <title>{t('hero.title')} | All Line Foreign Employment Agency</title>
         <meta 
           name="description" 
-          content="All Line is Ethiopia's licensed foreign employment agency. We place workers in Saudi Arabia, UAE, Qatar and 12+ more countries — legally, transparently, and with full support. Apply today." 
+          content={t('hero.sub')} 
         />
-        <meta property="og:title" content="All Line Foreign Employment Agency | Licensed Jobs Abroad for Ethiopians" />
+        <meta property="og:title" content={`${t('hero.title')} | All Line`} />
         <meta 
           property="og:description" 
-          content="Licensed foreign employment agency connecting Ethiopian workers with verified international employers across Gulf regions and Asia." 
+          content={t('hero.sub')} 
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://alllineemployment.com" />
@@ -76,3 +79,4 @@ export function Home() {
   );
 }
 export default Home;
+

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { SectionLabel } from '../ui/SectionLabel';
+import { useLanguage } from '../../context/LanguageContext';
 import { 
   Briefcase, 
   MessageCircle, 
@@ -14,46 +15,48 @@ import {
 } from 'lucide-react';
 
 export function Services() {
+  const { t } = useLanguage();
+
   const serviceList = [
     {
       icon: <Briefcase className="w-6 h-6 text-gold" />,
-      title: 'Job Placement & Matching',
-      description: 'We align your personal talents, experience level, and languages with tested and verified international employment openings.',
+      title: t('services.s1_title'),
+      description: t('services.s1_desc'),
     },
     {
       icon: <MessageCircle className="w-6 h-6 text-gold" />,
-      title: 'Candidate Consultation',
-      description: 'Receive personal 1-on-1 advice in Amharic on standard live pathways, target wages, culture adjustments, and visa options.',
+      title: t('services.s2_title'),
+      description: t('services.s2_desc'),
     },
     {
       icon: <ShieldCheck className="w-6 h-6 text-gold" />,
-      title: 'Employer Verification',
-      description: 'We audit foreign employers, security facilities, living arrangements, and verify background safety records before placements are made.',
+      title: t('services.s3_title'),
+      description: t('services.s3_desc'),
     },
     {
       icon: <FileText className="w-6 h-6 text-gold" />,
-      title: 'Document Processing',
-      description: 'Complete assistance handling police clearance records, mandatory medical files, passport stamps, and visa submission forms.',
+      title: t('services.s4_title'),
+      description: t('services.s4_desc'),
     },
     {
       icon: <Scale className="w-6 h-6 text-gold" />,
-      title: 'Legal Contract Review',
-      description: 'We sit down with you and explain every paragraph of your contract in Amharic so that wages and rights are transparent.',
+      title: t('services.s5_title'),
+      description: t('services.s5_desc'),
     },
     {
       icon: <GraduationCap className="w-6 h-6 text-gold" />,
-      title: 'Pre-Departure Training',
-      description: 'Comprehensive instruction on basic foreign vocabulary, safety practices, emotional adjustment, and key workplace values.',
+      title: t('services.s6_title'),
+      description: t('services.s6_desc'),
     },
     {
       icon: <Plane className="w-6 h-6 text-gold" />,
-      title: 'Travel Coordination',
-      description: 'Managing flight reservations, aviation security clearings, and providing an expert pre-flight safety orientation.',
+      title: t('services.s7_title'),
+      description: t('services.s7_desc'),
     },
     {
       icon: <HeartHandshake className="w-6 h-6 text-gold" />,
-      title: 'Post-Arrival Support',
-      description: 'Our contact hotlines remain active 24/7. We coordinates with partner agencies to help resolve any local problems.',
+      title: t('services.s8_title'),
+      description: t('services.s8_desc'),
     },
   ];
 
@@ -84,12 +87,12 @@ export function Services() {
         
         {/* Section Header */}
         <div className="text-left mb-16 max-w-3xl">
-          <SectionLabel>What We Offer</SectionLabel>
+          <SectionLabel>{t('nav.services')}</SectionLabel>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-navy mt-4 tracking-tight">
-            Every Service You Need in One Place
+            {t('services.title')}
           </h2>
-          <p className="text-mid text-sm sm:text-base mt-3 leading-relaxed font-normal">
-            We handle the heavy lifting of international recruitments so that both candidates and employers enjoy an honest, worry-free, fully legal transition.
+          <p className="text-mid text-sm sm:text-base mt-2.5 leading-relaxed font-normal">
+            {t('services.sub')}
           </p>
         </div>
 

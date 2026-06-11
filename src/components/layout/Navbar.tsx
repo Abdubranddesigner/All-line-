@@ -4,11 +4,14 @@ import { Menu, X, MessageSquare } from 'lucide-react';
 import { Logo } from './Logo';
 import { useScrolled } from '../../hooks/useScrolled';
 import { motion, AnimatePresence } from 'motion/react';
+import { useLanguage } from '../../context/LanguageContext';
+import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const scrolled = useScrolled(60);
   const location = useLocation();
+  const { t, dir } = useLanguage();
 
   // Close mobile drawer when route changes
   useEffect(() => {
@@ -28,13 +31,13 @@ export function Navbar() {
   }, [mobileMenuOpen]);
 
   const navLinks = [
-    { label: 'Home', path: '/' },
-    { label: 'About', path: '/about' },
-    { label: 'Services', path: '/services' },
-    { label: 'Destinations', path: '/destinations' },
-    { label: 'Apply', path: '/apply' },
-    { label: 'Contact', path: '/contact' },
-    { label: 'FAQ', path: '/faq' },
+    { label: t('nav.home'), path: '/' },
+    { label: t('nav.about'), path: '/about' },
+    { label: t('nav.services'), path: '/services' },
+    { label: t('nav.destinations'), path: '/destinations' },
+    { label: t('nav.apply'), path: '/apply' },
+    { label: t('nav.contact'), path: '/contact' },
+    { label: t('nav.faq'), path: '/faq' },
   ];
 
   return (
@@ -70,27 +73,29 @@ export function Navbar() {
               ))}
             </nav>
 
-            {/* Desktop CTA */}
-            <div className="hidden lg:flex items-center">
+            {/* Desktop CTA & Language Switcher */}
+            <div className="hidden lg:flex items-center gap-4">
+              <LanguageSwitcher />
               <Link to="/apply">
                 <motion.button
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   className="bg-gold text-white px-6 py-2.5 rounded-lg font-bold text-sm uppercase tracking-wider hover:bg-gold-light transition-colors duration-300 shadow-sm cursor-pointer"
                 >
-                  Apply Now
+                  {t('nav.applyNow')}
                 </motion.button>
               </Link>
             </div>
 
-            {/* Mobile Menu Toggle */}
-            <div className="lg:hidden flex items-center">
+            {/* Mobile Menu Toggle & Switcher */}
+            <div className="lg:hidden flex items-center gap-3">
+              <LanguageSwitcher />
               <button
                 onClick={() => setMobileMenuOpen(true)}
-                className="text-gold p-2 outline-none cursor-pointer focus:ring-2 focus:ring-gold/30 rounded-lg"
+                className="text-gold p-2 outline-none cursor-pointer focus:ring-2 focus:ring-gold/30 rounded-lg flex items-center justify-center"
                 aria-label="Open Navigation Menu"
               >
-                <Menu size={28} />
+                <Menu size={24} />
               </button>
             </div>
           </div>
@@ -112,11 +117,13 @@ export function Navbar() {
 
             {/* Drawer */}
             <motion.div
-              initial={{ x: '-100%' }}
+              initial={dir === 'rtl' ? { x: '100%' } : { x: '-100%' }}
               animate={{ x: 0 }}
-              exit={{ x: '-100%' }}
+              exit={dir === 'rtl' ? { x: '100%' } : { x: '-100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed top-0 left-0 bottom-0 w-4/5 max-w-sm bg-navy z-50 px-6 py-6 flex flex-col justify-between shadow-2xl overflow-y-auto"
+              className={`fixed top-0 bottom-0 w-4/5 max-w-sm bg-navy z-50 px-6 py-6 flex flex-col justify-between shadow-2xl overflow-y-auto ${
+                dir === 'rtl' ? 'right-0' : 'left-0'
+              }`}
               aria-label="Mobile Navigation Menu"
             >
               <div>
@@ -152,7 +159,7 @@ export function Navbar() {
 
               {/* Bottom Drawer Call to Action */}
               <div className="mt-auto pt-10 pb-4 border-t border-white/5">
-                <p className="text-white/50 text-xs uppercase tracking-widest mb-4">Need immediate help?</p>
+                <p className="text-white/50 text-xs uppercase tracking-widest mb-4">{t('footer.getInTouch')}</p>
                 <a
                   href="https://wa.me/251705446628"
                   target="_blank"
@@ -160,11 +167,11 @@ export function Navbar() {
                   className="bg-green-600 hover:bg-green-700 text-white rounded-xl p-4 flex items-center justify-center gap-3 font-semibold transition-colors shadow-lg text-sm"
                 >
                   <MessageSquare size={18} />
-                  Chat on WhatsApp
+                  {t('footer.whatsappUs')}
                 </a>
                 <Link to="/apply" className="block mt-3">
-                  <button className="w-full bg-gold hover:bg-gold-light text-white rounded-xl p-4 font-bold text-sm uppercase tracking-widest transition-colors">
-                    Start Application
+                  <button className="w-full bg-gold hover:bg-gold-light text-white rounded-xl p-4 font-bold text-sm uppercase tracking-widest transition-colors cursor-pointer">
+                    {t('nav.applyNow')}
                   </button>
                 </Link>
               </div>
@@ -176,3 +183,4 @@ export function Navbar() {
   );
 }
 export default Navbar;
+

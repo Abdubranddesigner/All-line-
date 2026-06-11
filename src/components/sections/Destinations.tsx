@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { SectionLabel } from '../ui/SectionLabel';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface CountryItem {
   name: string;
@@ -13,6 +14,7 @@ interface CountryItem {
 export function Destinations() {
   const [activeTab, setActiveTab] = useState<'All' | 'Gulf' | 'Asia'>('All');
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   const countries: CountryItem[] = [
     // Gulf Region
@@ -46,6 +48,12 @@ export function Destinations() {
     navigate(`/apply?destination=${encodeURIComponent(countryName)}`);
   };
 
+  // Helper to translate country names
+  const translateCountry = (name: string) => {
+    const key = `countries.${name.toLowerCase().replace(/[^a-z0-9]/g, '_')}`;
+    return t(key, name);
+  };
+
   return (
     <section 
       className="bg-navy py-20 sm:py-24 relative overflow-hidden"
@@ -60,12 +68,12 @@ export function Destinations() {
         {/* Segment Typography block */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div className="text-left max-w-2xl">
-            <SectionLabel>Global Placement</SectionLabel>
+            <SectionLabel>{t('nav.destinations')}</SectionLabel>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-4 tracking-tight">
-              15+ Countries. Thousands of Verified Opportunities.
+              {t('destinations.title')}
             </h2>
             <p className="text-white/70 text-xs sm:text-sm mt-3 leading-relaxed font-normal">
-              Direct legal connections in official destination pipelines. Select any country below to apply directly.
+              {t('destinations.sub')}
             </p>
           </div>
 
@@ -81,7 +89,7 @@ export function Destinations() {
                     : 'text-white/60 hover:text-white hover:bg-white/5'
                 }`}
               >
-                {tab === 'Gulf' ? 'Gulf Region' : tab}
+                {tab === 'Gulf' ? t('destinations.gulf') : tab === 'Asia' ? t('destinations.asia') : t('destinations.all')}
               </button>
             ))}
           </div>
@@ -113,7 +121,7 @@ export function Destinations() {
                   
                   {/* Country Name */}
                   <p className="text-white font-bold text-sm tracking-tight mt-3">
-                    {country.name}
+                    {translateCountry(country.name)}
                   </p>
                 </div>
 
@@ -125,7 +133,7 @@ export function Destinations() {
                       : 'bg-white/10 text-white/60'
                   }`}
                 >
-                  {country.status}
+                  {country.status === 'Hiring Now' ? t('destinations.hiringNow', 'Hiring Now') : t('destinations.available', 'Available')}
                 </span>
               </motion.div>
             ))}
@@ -138,7 +146,7 @@ export function Destinations() {
             onClick={() => navigate('/destinations')}
             className="border border-gold text-gold px-8 py-3.5 rounded-xl text-sm font-bold uppercase tracking-widest hover:bg-gold hover:text-white cursor-pointer transition-all active:scale-95 duration-200 outline-none"
           >
-            Explore All Destinations →
+            {t('destinations.cta', 'Explore All Destinations →')}
           </button>
         </div>
 

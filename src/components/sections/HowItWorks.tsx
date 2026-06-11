@@ -2,37 +2,40 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { SectionLabel } from '../ui/SectionLabel';
 import { CheckCircle2, Award, FileSpreadsheet, Compass, Globe } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 export function HowItWorks() {
+  const { t } = useLanguage();
+
   const steps = [
     {
       number: '1',
-      title: 'Free Consultation',
-      description: 'We assess your profile, discuss destinations, and match you to available verified opportunities.',
+      title: t('howItWorks.step1_title'),
+      description: t('howItWorks.step1_desc'),
       icon: <Compass className="w-5 h-5 text-gold" />,
     },
     {
       number: '2',
-      title: 'Job Matching & Contract Review',
-      description: 'We connect you with verified employers and review every contract clause with you.',
+      title: t('howItWorks.step2_title'),
+      description: t('howItWorks.step2_desc'),
       icon: <Award className="w-5 h-5 text-gold" />,
     },
     {
       number: '3',
-      title: 'Document Processing',
-      description: 'Our documentation team handles every form, certificate, embassy, and submission.',
+      title: t('howItWorks.step3_title'),
+      description: t('howItWorks.step3_desc'),
       icon: <FileSpreadsheet className="w-5 h-5 text-gold" />,
     },
     {
       number: '4',
-      title: 'Pre-Departure Training',
-      description: 'Language preparation, cultural orientation, and work expectations — you go abroad prepared.',
+      title: t('howItWorks.step4_title'),
+      description: t('howItWorks.step4_desc'),
       icon: <CheckCircle2 className="w-5 h-5 text-gold" />,
     },
     {
       number: '5',
-      title: 'Departure & Support',
-      description: "We stay available 24/7 after you land. You're never alone on this journey.",
+      title: t('services.s8_title'),
+      description: t('services.s8_desc'),
       icon: <Globe className="w-5 h-5 text-gold" />,
     },
   ];
@@ -65,12 +68,12 @@ export function HowItWorks() {
         
         {/* Header Block */}
         <div className="text-left mb-16 md:mb-20 max-w-3xl">
-          <SectionLabel>The Process</SectionLabel>
+          <SectionLabel>{t('nav.services')}</SectionLabel>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-navy mt-4 tracking-tight">
-            Your Complete Journey — Step by Step
+            {t('howItWorks.title')}
           </h2>
-          <p className="text-mid text-sm sm:text-base mt-4 leading-relaxed max-w-2xl font-medium">
-            We guide you through every single stage — no confusion, no surprises. Here's exactly what happens after you contact All Line.
+          <p className="text-mid text-sm sm:text-base mt-4 leading-relaxed max-w-2xl font-medium_slow">
+            {t('howItWorks.sub')}
           </p>
         </div>
 

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { SectionLabel } from '../ui/SectionLabel';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface Testimonial {
   stars: number;
@@ -12,25 +13,26 @@ interface Testimonial {
 export function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
   const isHovered = useRef(false);
+  const { t } = useLanguage();
 
   const testimonials: Testimonial[] = [
     {
       stars: 5,
-      quote: "The entire process was so transparent and honest. All Line explained my employment contract terms word-for-word in Amharic, walked me through the Riyadh visa forms, and still contacts me weekly to check on my well-being in Saudi Arabia.",
-      name: "Tigist S.",
-      details: "Placed in Saudi Arabia · Domestic Worker",
+      quote: t('testimonials.t1_quote', "The entire process was so transparent and honest. All Line explained my employment contract terms word-for-word in Amharic, walked me through the Riyadh visa forms, and still contacts me weekly to check on my well-being in Saudi Arabia."),
+      name: t('testimonials.t1_worker', "Tigist S."),
+      details: t('testimonials.t1_country', "Placed in Saudi Arabia · Domestic Worker"),
     },
     {
       stars: 5,
-      quote: "I was extremely nervous because other agencies had cheated my friends. All Line showed me their official license during my first free consultation. I am currently working an excellent hospitality job in Dubai with a secured legal salary.",
-      name: "Yonas T.",
-      details: "Placed in UAE · Hospitality Specialist",
+      quote: t('testimonials.t2_quote', "I was extremely nervous because other agencies had cheated my friends. All Line showed me their official license during my first free consultation. I am currently working an excellent hospitality job in Dubai with a secured legal salary."),
+      name: t('testimonials.t2_worker', "Yonas T."),
+      details: t('testimonials.t2_country', "Placed in UAE · Hospitality Specialist"),
     },
     {
       stars: 5,
-      quote: "Their pre-departure orientation was outstanding. The cultural advice and basic vocational training prepared me fully. I am now safely placed in Qatar doing technical work, making exactly what my contract promised.",
-      name: "Abebe G.",
-      details: "Placed in Qatar · Construction Technician",
+      quote: t('testimonials.t3_quote', "Their pre-departure orientation was outstanding. The cultural advice and basic vocational training prepared me fully. I am now safely placed in Qatar doing technical work, making exactly what my contract promised."),
+      name: t('testimonials.t3_worker', "Abebe G."),
+      details: t('testimonials.t3_country', "Placed in Qatar · Construction Technician"),
     },
   ];
 
@@ -54,12 +56,12 @@ export function Testimonials() {
         
         {/* Carousel Header */}
         <div className="text-center mb-12 sm:mb-16">
-          <SectionLabel className="justify-center mb-4">Worker Stories</SectionLabel>
+          <SectionLabel className="justify-center mb-4">{t('nav.about')}</SectionLabel>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">
-            Workers Who Chose All Line
+            {t('testimonials.title')}
           </h2>
           <p className="text-mid text-xs sm:text-sm mt-3 leading-relaxed max-w-lg mx-auto font-normal">
-            Real testimonies from Ethiopian personnel who secured verified paths and careers abroad.
+            {t('testimonials.sub')}
           </p>
         </div>
 

@@ -2,28 +2,30 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Facebook, Instagram, Send, Star, Phone, Mail, MessageSquare } from 'lucide-react';
 import { Logo } from './Logo';
+import { useLanguage } from '../../context/LanguageContext';
 
 export function Footer() {
+  const { t } = useLanguage();
+
   const quickLinks = [
-    { label: 'Home', path: '/' },
-    { label: 'About Us', path: '/about' },
-    { label: 'Services', path: '/services' },
-    { label: 'Destinations', path: '/destinations' },
-    { label: 'How It Works', path: '/#how-it-works' },
-    { label: 'Apply Online', path: '/apply' },
-    { label: 'Contact', path: '/contact' },
-    { label: 'FAQ', path: '/faq' },
+    { label: t('nav.home'), path: '/' },
+    { label: t('nav.about'), path: '/about' },
+    { label: t('nav.services'), path: '/services' },
+    { label: t('nav.destinations'), path: '/destinations' },
+    { label: t('common.applyNow'), path: '/apply' },
+    { label: t('nav.contact'), path: '/contact' },
+    { label: t('nav.faq'), path: '/faq' },
   ];
 
   const services = [
-    'Job Placement & Matching',
-    'Candidate Consultation',
-    'Employer Verification',
-    'Document Processing',
-    'Legal Contract Review',
-    'Pre-Departure Training',
-    'Travel Coordination',
-    'Post-Arrival Support',
+    t('services.s1_title'),
+    t('services.s2_title'),
+    t('services.s3_title'),
+    t('services.s4_title'),
+    t('services.s5_title'),
+    t('services.s6_title'),
+    t('services.s7_title'),
+    t('services.s8_title'),
   ];
 
   return (
@@ -34,8 +36,8 @@ export function Footer() {
           {/* Column 1: Agency Brand Segment */}
           <div className="flex flex-col gap-5">
             <Logo variant="dark" />
-            <p className="text-white/60 text-sm leading-relaxed mt-2">
-              Ethiopia's All-Line Employment Gateway — Verified. Legal. Complete. Connecting skilled and dedicated personnel to verified employers worldwide.
+            <p className="text-white/60 text-sm leading-relaxed mt-2 animate-pulse-slow">
+              {t('footer.desc')}
             </p>
             {/* Social Icons Row */}
             <div className="flex items-center gap-4 mt-4">
@@ -81,7 +83,7 @@ export function Footer() {
           {/* Column 2: Quick Links */}
           <div>
             <h4 className="text-white font-bold text-base tracking-wider uppercase mb-5 border-b border-white/5 pb-2">
-              Quick Links
+              {t('footer.quickLinks')}
             </h4>
             <ul className="space-y-2">
               {quickLinks.map((link, idx) => (
@@ -100,7 +102,7 @@ export function Footer() {
           {/* Column 3: Our Services */}
           <div>
             <h4 className="text-white font-bold text-base tracking-wider uppercase mb-5 border-b border-white/5 pb-2">
-              Our Services
+              {t('footer.ourServices')}
             </h4>
             <ul className="space-y-2">
               {services.map((service, idx) => (
@@ -119,7 +121,7 @@ export function Footer() {
           {/* Column 4: Get In Touch */}
           <div className="flex flex-col gap-4">
             <h4 className="text-white font-bold text-base tracking-wider uppercase mb-5 border-b border-white/5 pb-2">
-              Get In Touch
+              {t('footer.getInTouch')}
             </h4>
             <div className="flex items-start gap-3 text-white/60 text-sm">
               <Mail size={16} className="text-gold flex-shrink-0 mt-1" />
@@ -138,7 +140,7 @@ export function Footer() {
                 className="bg-gold text-white rounded-lg px-4 py-2.5 text-sm font-bold uppercase tracking-wider hover:bg-gold-light transition-colors duration-300 flex items-center justify-center gap-2 w-full text-center"
               >
                 <MessageSquare size={16} />
-                WhatsApp Us
+                {t('footer.whatsappUs')}
               </a>
             </div>
           </div>
@@ -148,7 +150,7 @@ export function Footer() {
         {/* Bottom copyright segment */}
         <div className="border-t border-white/10 mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-center">
           <p className="text-white/30 text-xs">
-            © 2025 All Line Foreign Employment Agency. All Rights Reserved.
+            © 2025 All Line Foreign Employment Agency. {t('footer.rights')}
           </p>
           <p className="text-white/20 text-xs tracking-wider uppercase">
             Designed by SHURUQ Enterprise
@@ -159,3 +161,4 @@ export function Footer() {
   );
 }
 export default Footer;
+

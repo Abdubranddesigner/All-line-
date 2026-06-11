@@ -1,13 +1,16 @@
 import React from 'react';
 import { Building2, FileText, MessageSquare, Shield, PhoneCall } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 export function TrustBar() {
+  const { t } = useLanguage();
+
   const trusts = [
-    { icon: <Building2 className="text-gold w-5 h-5" />, label: 'Fully Licensed & Registered' },
-    { icon: <FileText className="text-gold w-5 h-5" />, label: 'Legal Contract for Every Placement' },
-    { icon: <MessageSquare className="text-gold w-5 h-5" />, label: 'Amharic-Speaking Advisors' },
-    { icon: <Shield className="text-gold w-5 h-5" />, label: 'Zero Upfront Hidden Fees' },
-    { icon: <PhoneCall className="text-gold w-5 h-5" />, label: '24/7 Post-Placement Support' },
+    { icon: <Building2 className="text-gold w-5 h-5" />, label: t('benefits.boxTitle') },
+    { icon: <FileText className="text-gold w-5 h-5" />, label: t('destinations.guar') },
+    { icon: <MessageSquare className="text-gold w-5 h-5" />, label: t('common.licenseGovt') },
+    { icon: <Shield className="text-gold w-5 h-5" />, label: t('why.r2_title') },
+    { icon: <PhoneCall className="text-gold w-5 h-5" />, label: t('why.r3_title') },
   ];
 
   return (

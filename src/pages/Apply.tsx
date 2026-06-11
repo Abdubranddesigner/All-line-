@@ -3,13 +3,15 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ClipboardList, Shield, CheckCircle, ArrowLeft, ArrowRight, Save } from 'lucide-react';
+import { ClipboardList, Shield, CheckCircle, ArrowLeft } from 'lucide-react';
 import { contactFormSchema, ContactFormData } from '../lib/validation';
+import { useLanguage } from '../context/LanguageContext';
 
 export function Apply() {
   const [searchParams] = useSearchParams();
   const [isDone, setIsDone] = useState(false);
   const [successName, setSuccessName] = useState('');
+  const { t } = useLanguage();
 
   const destParam = searchParams.get('destination') || '';
   const categoryParam = searchParams.get('category') || '';
@@ -20,17 +22,28 @@ export function Apply() {
     'Lebanon', 'Cyprus', 'Israel', 'Libya', 'Sudan', 'Open to Any Country'
   ];
 
+  const translateCountry = (name: string) => {
+    const key = `countries.${name.toLowerCase().replace(/[^a-z0-9]/g, '_')}`;
+    return t(key, name);
+  };
+
   const categories = [
-    'Domestic Worker', 'Construction', 'Factory / Manufacturing', 
-    'Hospitality', 'Healthcare Support', 'Agriculture', 'Security', 
-    'Technical & Skilled', 'Not Sure Yet'
+    { key: 'c1', default: 'Domestic Worker' },
+    { key: 'c2', default: 'Construction' },
+    { key: 'c3', default: 'Factory / Manufacturing' },
+    { key: 'c4', default: 'Hospitality' },
+    { key: 'c5', default: 'Healthcare Support' },
+    { key: 'c6', default: 'Agriculture' },
+    { key: 'c7', default: 'Security' },
+    { key: 'c8', default: 'Technical & Skilled' },
+    { key: 'c9', default: 'Not Sure Yet' }
   ];
 
   const experiences = [
-    { value: 'No experience', label: 'No experience' },
-    { value: '1–2 years', label: '1–2 years (Beginner)' },
-    { value: '3–5 years', label: '3–5 years (Intermediate)' },
-    { value: '5+ years', label: '5+ years (Expert)' },
+    { value: 'No experience', label: t('contact.expNone', 'No experience') },
+    { value: '1–2 years', label: t('contact.expBeg', '1–2 years (Beginner)') },
+    { value: '3–5 years', label: t('contact.expInt', '3–5 years (Intermediate)') },
+    { value: '5+ years', label: t('contact.expExp', '5+ years (Expert)') },
   ];
 
   const {
@@ -67,7 +80,7 @@ export function Apply() {
   return (
     <>
       <Helmet>
-        <title>Apply Online | All Line Foreign Employment Agency</title>
+        <title>{t('common.applyBtn', 'Apply Online')} | All Line Foreign Employment Agency</title>
         <meta 
           name="description" 
           content="Apply online for certified, legal jobs abroad from Ethiopia. Submit your passport, phone number, work experience, and desired destination today." 
@@ -79,7 +92,7 @@ export function Apply() {
         {/* Banner with back button */}
         <div className="max-w-4xl mx-auto px-4 mt-8">
           <Link to="/" className="inline-flex items-center gap-2 text-navy hover:text-gold text-xs sm:text-sm font-bold uppercase tracking-wider select-none">
-            <ArrowLeft size={16} /> Backward to home
+            <ArrowLeft size={16} /> {t('common.backToHome', 'Backward to home')}
           </Link>
         </div>
 
@@ -93,13 +106,13 @@ export function Apply() {
               
               <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Onboarding Intake</h1>
-                  <p className="text-white/70 text-xs sm:text-sm mt-1">Provide your profile metadata to initiate visa checks.</p>
+                  <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{t('common.applyHeader', 'Onboarding Intake')}</h1>
+                  <p className="text-white/70 text-xs sm:text-sm mt-1">{t('common.applySub', 'Provide your profile metadata to initiate visa checks.')}</p>
                 </div>
                 
                 <div className="bg-white/10 rounded-xl px-4 py-2.5 border border-white/10 self-start sm:self-auto flex items-center gap-2.5">
                   <ClipboardList size={18} className="text-gold" />
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-gold">Intake active</span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-gold">{t('common.intakeActive', 'Intake active')}</span>
                 </div>
               </div>
             </div>
@@ -111,9 +124,9 @@ export function Apply() {
                   <div className="w-20 h-20 rounded-full bg-green-500/15 text-green-600 flex items-center justify-center mb-6">
                     <CheckCircle size={52} className="stroke-[2.5]" />
                   </div>
-                  <h2 className="text-2xl font-bold text-navy tracking-tight">Candidacy Created Successfully!</h2>
+                  <h2 className="text-2xl font-bold text-navy tracking-tight">{t('contact.successHeader', 'Candidacy Created Successfully!')}</h2>
                   <p className="text-mid text-sm sm:text-base mt-4 leading-relaxed max-w-md mx-auto">
-                    Outstanding, <strong className="text-navy">{successName}</strong>! All Line Foreign Employment Agency has registered your file. Our documentation and embassy operations team will verify your phone and contact you shortly.
+                    {t('contact.successBody1', 'Outstanding, ')}<strong className="text-navy">{successName}</strong>{t('contact.successBody2', '! All Line Foreign Employment Agency has registered your file. Our documentation and embassy operations team will verify your phone and contact you shortly.')}
                   </p>
                   
                   <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
@@ -121,11 +134,11 @@ export function Apply() {
                       onClick={() => setIsDone(false)}
                       className="bg-gold hover:bg-gold-light text-white px-6 py-3 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer"
                     >
-                      Process Another
+                      {t('common.processAnother', 'Process Another')}
                     </button>
                     <Link to="/">
                       <button className="border-2 border-navy text-navy hover:bg-navy hover:text-white px-6 py-3 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer">
-                        Return Home
+                        {t('common.returnHome', 'Return Home')}
                       </button>
                     </Link>
                   </div>
@@ -137,9 +150,9 @@ export function Apply() {
                   <div className="bg-gold-pale border border-gold/30 rounded-xl p-4.5 flex gap-3 text-navy select-none">
                     <Shield size={20} className="text-gold flex-shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="font-bold text-xs sm:text-sm tracking-tight">Identity Assurance & Legal Notice</h4>
+                      <h4 className="font-bold text-xs sm:text-sm tracking-tight">{t('common.identityAssurance', 'Identity Assurance & Legal Notice')}</h4>
                       <p className="text-[11px] sm:text-xs leading-relaxed mt-0.5 opacity-90">
-                        Please ensure all inputs (especially Full Name and Phone Number) match your physical passport and local Identification Card. No candidate processing fees or visa contract guarantees will be demanded up front.
+                        {t('common.identityDesc', 'Please ensure all inputs (especially Full Name and Phone Number) match your physical passport and local Identification Card. No candidate processing fees or visa contract guarantees will be demanded up front.')}
                       </p>
                     </div>
                   </div>
@@ -151,12 +164,12 @@ export function Apply() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
                         <label htmlFor="fullname" className="block text-navy font-bold text-xs sm:text-sm mb-1.5 uppercase tracking-wide">
-                          Full Name (as in Passport) *
+                          {t('contact.fullName', 'Full Name')} (as in Passport) *
                         </label>
                         <input
                           id="fullname"
                           type="text"
-                          placeholder="e.g. Hana Bekele"
+                          placeholder={t('contact.fullNamePlaceholder', 'e.g. Hana Bekele')}
                           {...register('name')}
                           className={`w-full px-4 py-3 bg-light rounded-xl font-semibold text-navy text-xs sm:text-sm border placeholder-navy/40 focus:bg-white focus:ring-2 focus:ring-gold/30 outline-none duration-150 ${
                             errors.name ? 'border-red-500' : 'border-transparent'
@@ -169,7 +182,7 @@ export function Apply() {
 
                       <div>
                         <label htmlFor="phoneNum" className="block text-navy font-bold text-xs sm:text-sm mb-1.5 uppercase tracking-wide">
-                          Ethiopian Phone Number *
+                          {t('contact.phone', 'Ethiopian Phone Number')} *
                         </label>
                         <input
                           id="phoneNum"
@@ -190,12 +203,12 @@ export function Apply() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
                         <label htmlFor="whatsappNum" className="block text-navy font-bold text-xs sm:text-sm mb-1.5 uppercase tracking-wide">
-                          WhatsApp Number (Optional)
+                          {t('contact.whatsapp', 'WhatsApp Number')} (Optional)
                         </label>
                         <input
                           id="whatsappNum"
                           type="tel"
-                          placeholder="If different from phone number"
+                          placeholder={t('contact.whatsappPlaceholder', 'If different from phone number')}
                           {...register('whatsapp')}
                           className="w-full px-4 py-3 bg-light rounded-xl font-semibold text-navy text-xs sm:text-sm border border-transparent placeholder-navy/40 focus:bg-white outline-none focus:ring-2 focus:ring-gold/35"
                         />
@@ -203,12 +216,12 @@ export function Apply() {
 
                       <div>
                         <label htmlFor="emailAddr" className="block text-navy font-bold text-xs sm:text-sm mb-1.5 uppercase tracking-wide">
-                          Email Address (Optional)
+                          {t('contact.email', 'Email Address')} (Optional)
                         </label>
                         <input
                           id="emailAddr"
                           type="email"
-                          placeholder="e.g. employee@gmail.com"
+                          placeholder={t('contact.emailPlaceholder', 'employee@gmail.com')}
                           {...register('email')}
                           className={`w-full px-4 py-3 bg-light rounded-xl font-semibold text-navy text-xs sm:text-sm border placeholder-navy/40 focus:bg-white focus:ring-2 focus:ring-gold/30 outline-none duration-150 ${
                             errors.email ? 'border-red-500' : 'border-transparent'
@@ -224,7 +237,7 @@ export function Apply() {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                       <div>
                         <label htmlFor="targetDest" className="block text-navy font-bold text-xs sm:text-sm mb-1.5 uppercase tracking-wide">
-                          Target Country *
+                          {t('destinations.title', 'Target Country')} *
                         </label>
                         <select
                           id="targetDest"
@@ -233,9 +246,9 @@ export function Apply() {
                             errors.destination ? 'border-red-500' : 'border-transparent'
                           }`}
                         >
-                          <option value="">-- Country --</option>
+                          <option value="">{t('contact.chooseCountry', '-- Country --')}</option>
                           {countries.map((c) => (
-                            <option key={c} value={c}>{c}</option>
+                            <option key={c} value={c}>{translateCountry(c)}</option>
                           ))}
                         </select>
                         {errors.destination && (
@@ -245,7 +258,7 @@ export function Apply() {
 
                       <div>
                         <label htmlFor="catField" className="block text-navy font-bold text-xs sm:text-sm mb-1.5 uppercase tracking-wide">
-                          Job Category *
+                          {t('contact.category', 'Job Category')} *
                         </label>
                         <select
                           id="catField"
@@ -254,9 +267,9 @@ export function Apply() {
                             errors.jobCategory ? 'border-red-500' : 'border-transparent'
                           }`}
                         >
-                          <option value="">-- Category --</option>
+                          <option value="">{t('contact.chooseCategory', '-- Category --')}</option>
                           {categories.map((c) => (
-                            <option key={c} value={c}>{c}</option>
+                            <option key={c.key} value={c.default}>{t(`categories.${c.key}`, c.default)}</option>
                           ))}
                         </select>
                         {errors.jobCategory && (
@@ -266,7 +279,7 @@ export function Apply() {
 
                       <div>
                         <label htmlFor="expField" className="block text-navy font-bold text-xs sm:text-sm mb-1.5 uppercase tracking-wide">
-                          Your Experience *
+                          {t('contact.experience', 'Your Experience')} *
                         </label>
                         <select
                           id="expField"
@@ -275,7 +288,7 @@ export function Apply() {
                             errors.experience ? 'border-red-500' : 'border-transparent'
                           }`}
                         >
-                          <option value="">-- Experience --</option>
+                          <option value="">{t('contact.chooseExperience', '-- Experience --')}</option>
                           {experiences.map((exp) => (
                             <option key={exp.value} value={exp.value}>{exp.label}</option>
                           ))}
@@ -289,12 +302,12 @@ export function Apply() {
                     {/* TextArea Message */}
                     <div>
                       <label htmlFor="detailsInfo" className="block text-navy font-bold text-xs sm:text-sm mb-1.5 uppercase tracking-wide">
-                        Additional Bio & Skills (Optional)
+                        {t('contact.message', 'Additional Bio & Skills')} (Optional)
                       </label>
                       <textarea
                         id="detailsInfo"
                         rows={4}
-                        placeholder="Describe any special skills (e.g. basic English, cleaning machinery experience, nursing diplomas, past overseas tours)..."
+                        placeholder={t('contact.messagePlaceholder', 'Describe any special skills...')}
                         {...register('message')}
                         className="w-full px-4 py-3 bg-light rounded-xl font-medium text-navy text-xs sm:text-sm placeholder-navy/40 border border-transparent focus:bg-white focus:ring-2 focus:ring-gold/30 outline-none"
                       />
@@ -305,14 +318,14 @@ export function Apply() {
                   {/* Footer Submit action row */}
                   <div className="pt-4 border-t border-light flex flex-col sm:flex-row items-center justify-between gap-4">
                     <span className="text-mid text-xs font-semibold select-none flex items-center gap-1 opacity-80">
-                      ✓ Complete data checked
+                      ✓ {t('common.dataChecked', 'Complete data checked')}
                     </span>
                     <button
                       type="submit"
                       disabled={isSubmitting}
                       className="w-full sm:w-auto bg-gold hover:bg-gold-light text-white px-8 py-3.5 rounded-xl font-extrabold text-xs sm:text-sm tracking-wider uppercase disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer transition-all duration-300 transform active:scale-97 outline-none"
                     >
-                      {isSubmitting ? 'Registering File...' : 'Send Online Application →'}
+                      {isSubmitting ? t('contact.submittingBtn', 'Registering File...') : t('common.sendOnline', 'Send Online Application →')}
                     </button>
                   </div>
 
